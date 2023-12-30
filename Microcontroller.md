@@ -1,12 +1,24 @@
 Microcontroller is used to receive commands from Project Bilal, and will be responsible for playing audio files on the google network devices
 
+### Primary Scope
 
-**Onboarding:**
-* Onboard to users wifi network
-* Send device id to users phone application
-* Read MQTT for commands
+**WIFI Onboarding** 
+Process to get the device onto the users Wi-Fi network using WAP.  
 
-**Device Commands**
+
+**Device Registration**
+Each device has a unique id, which will need to be passed to the users app. 
+
+
+
+**OTA Updates**
+
+
+
+**MQTT Communication**
+
+
+**Registered MQTT Commands**
 
 `play` - Play audio provided by user
 
@@ -15,5 +27,6 @@ Microcontroller is used to receive commands from Project Bilal, and will be resp
 `reboot` - Soft reboot of device
 
 `reset` - Factory reset device
+
 
  
