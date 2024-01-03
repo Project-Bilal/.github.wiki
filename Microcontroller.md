@@ -27,6 +27,7 @@ All communication with the the device is initiated by the cloud.  The device wil
 | Command  | Description |
 | ------------- | ------------- |
 | `play`  | Play audio provided by user  |
+| `setVol`  | Set Volume of Device (Must be 3 characters, like 0.4) | 
 | `status`  | Request device status.  Return status (enum) one of: `None`, `Connected`  |
 | `reboot`  | Soft reboot of device  |
 | `reset`  | Factory reset device  |
