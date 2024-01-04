@@ -1,6 +1,8 @@
 ### ESP32  >  Pi Pico W
 
 - The Pico W is more expensive than a Chinese ESP32
+- It is the industry standard if we want to scale
+- If we want to get something manufactured custom for us it will have to be the EPS32
 - At the time of writing we can’t change the hostname of it easily or at all
 - Most libraries and resources are much better suited for the ESP32
 - It involves more steps to get started
