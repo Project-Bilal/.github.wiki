@@ -17,7 +17,7 @@ import machine
 led = machine.Pin("LED", machine.Pin.OUT)
 led.toggle()
 ```
-Additionally getting the UUID is different. If we were to accomodate for both we need to keep the code in mind./n
+Additionally getting the UUID is different. If we were to accomodate for both we need to keep the code in mind.
 
 ********************************************************************************************************************************************Here are some tips on getting started with the Pico if we came back to it********************************************************************************************************************************************
 
