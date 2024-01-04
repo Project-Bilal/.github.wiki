@@ -1,4 +1,6 @@
-### Reference to old docs and places
+### References
+
+Old docs and sites
 
 - [Link to old Backlog](https://trello.com/b/BHtURwAd/fullstack)
 - [Original brainstorming doc](https://docs.google.com/document/d/15pIAj9tXyEhCzW9Vbl2F_SZQwYg7CyIqy3obr4KGlvc/edit)
@@ -7,7 +9,9 @@
 - [How to install manually on pi](https://docs.google.com/document/d/19OCriQ7RcWNi0dteq-AXgDtFewKo98qDYCD90DN1rA0/edit?usp=share_link)
 - [Google Home Styling Folder](https://drive.google.com/drive/u/0/folders/10LCtBMDc6mYGKUpyX6A1ao0CDsP4wolP)
 
-### Here is an example `data.json` file that is used to store the configs on the pi in the old architecture. This is no longer relevant
+### data.json
+
+Here is an example `data.json` file that is used to store the configs on the pi in the old architecture. This is no longer relevant
 
 ```json
 {
