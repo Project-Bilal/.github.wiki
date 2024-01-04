@@ -40,39 +40,7 @@ If you take the manual approach and want to use VScode then make sure the UF2 fi
 
 ### Go is not as well supported
 
-We can revisit this later but Go doesn’t have as much support when troubleshooting
-
-Here is what I did to get started
-
----
-
-First update brew and install golang
-
-`brew update&& brew install golang`
-
----
-
-Add these to bash profile or rc
-
-`export GOPATH=$HOME/go`
-
-`export GOROOT="$(brew --prefix golang)/libexec"`
-
-`export PATH="$PATH:${GOPATH}/bin:${GOROOT}/bin"`
-
----
-
-Install tinygo
-
-`brew tap tinygo-org/toolsbrew install tinygo`
-
----
-
-[[Following this tutorial](https://medium.com/@wattanai.tha/go-tutorial-series-ep-1-building-rest-api-with-gin-7c17c7ab1d5b)](https://medium.com/@wattanai.tha/go-tutorial-series-ep-1-building-rest-api-with-gin-7c17c7ab1d5b)
-
-Install go chromecast
-
-`go install github.com/vishen/go-chromecast@latest`
+We can revisit this later but Go doesn’t have as much support when troubleshooting including not so great libraries for WiFi and bluetooth. Although it is more efficient than MicroPython we would prioritize C over it most likley.
 
 ### C has a steep learning curve
 
