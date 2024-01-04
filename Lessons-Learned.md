@@ -17,9 +17,7 @@ import machine
 led = machine.Pin("LED", machine.Pin.OUT)
 led.toggle()
 ```
-
-The WiFi managers had their own differences, read more about in the [[WiFi manager section](https://www.notion.so/Decisions-fe2071fdf6504d9489e844fe104d08ab?pvs=21)](https://www.notion.so/Decisions-fe2071fdf6504d9489e844fe104d08ab?pvs=21)
-
+Additionally getting the UUID is different. If we were to accomodate for both we need to keep the code in mind.
 ********************************************************************************************************************************************Here are some tips on getting started with the Pico if we came back to it********************************************************************************************************************************************
 
 To get started with the pico, hold down the button and plug into the computer. It will show up as a drive. On the latest MacOS there is an error with dealing with it in finder so instead use the terminal. First make sure you download the latest [[UF2 file](https://rpf.io/pico-w-firmware)](https://rpf.io/pico-w-firmware). Then copy it to the pico.
