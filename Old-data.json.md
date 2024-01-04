@@ -3,8 +3,8 @@ Here is an example `data.json` file that is used to store the configs on the pi 
 ```json
 {
     "settings": {
-        "lat": 47.xxxxxx,
-        "long": -122.xxxxxx,
+        "lat": 47.123,
+        "long": -120.123,
         "method": "ISNA",
         "jurisprudence": "Standard",
         "tz": "America/Los_Angeles",
