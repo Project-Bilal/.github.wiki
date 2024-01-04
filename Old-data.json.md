@@ -1,3 +1,6 @@
+Here is an example `data.json` file that is used to store the configs on the pi in the old architecture. This is no longer relevant
+
+```json
 {
     "settings": {
         "lat": 47.618954,
@@ -111,3 +114,4 @@
             "model": "Google Nest Hub"
         }
     }
+```
