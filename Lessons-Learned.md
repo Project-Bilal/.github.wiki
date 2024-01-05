@@ -1,12 +1,10 @@
 ## ESP32  vs  Pi Pico W
 
-- The Pico W is more expensive than a Chinese ESP32
-- It is the industry standard if we want to scale
-- If we want to get something manufactured custom for us it will have to be the EPS32
-- At the time of writing we can’t change the hostname of it easily or at all
-- Most libraries and resources are much better suited for the ESP32
-- It involves more steps to get started
-- Several Wifi Managers we found don’t work out of the box with the Pico
+**Why use ESP32 as opposed to Pico W (RP2040)?**
+* Hard to find Pico W in bulk. The cheapest is $6 per board at low quantity. 
+* Looks like we can get 50 ESP32 devices on AliExpress for $40 total.
+* When we scale production at mass for this we will probably be dealing with a chip much similar to if not the ESP32 itself
+* ESP32 is faster and there are some libraries that give us trouble still with the Pico 
 
 ### Some things to note about interfacing with the Pico that are different
 
