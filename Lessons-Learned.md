@@ -1,6 +1,5 @@
-## ESP32  vs  Pi Pico W
+## ESP32 > Pico W (RP2040)
 
-**Why use ESP32 as opposed to Pico W (RP2040)?**
 * Hard to find Pico W in bulk. The cheapest is $6 per board at low quantity. 
 * Looks like we can get 50 ESP32 devices on AliExpress for $40 total.
 * When we scale production at mass for this we will probably be dealing with a chip much similar to if not the ESP32 itself
