@@ -49,7 +49,7 @@ Install Pymakr in VSC (the newer version, which at the this time has less downlo
 
 In the left pane of VSC open up Pymaker, then in the bottom left pane you should see the device Next to the device should a terminal icon that will allow you test out some commands on it
 
-## Create a project
+### Create a project
 
 In the explorer tab on the left hand pane you should see a place under PYMAKR to create a new project. Click the plus sign to create a new project and follow the prompts to name accordingly. You can choose a blank template or the LED template.
 
@@ -57,7 +57,7 @@ Alternatively you can create your own directory for a project and open up the wo
 
 Then select the device from the checklist and click ok.
 
-## Hello World
+### Hello World
 
 Now let’s create a basic program and understand the file structure. The main two files are:
 
@@ -116,7 +116,7 @@ My recommendation is to always click on stop script before uploading any data to
 
 This is pretty easy. Make a new `lib` folder in your project workspace. Then create a new file in that folder `pichromecast.py`. Then the copy the code [from here](https://github.com/GitHub30/pichromecast/blob/main/pichromecast.py) into the file so that we can use this package.
 
-In your `[main.py](http://main.py)` file import the function like so `from lib.pichromecast import play_url`. Then you can play an audio file like so: `play_url('https://storage.googleapis.com/athans/takbir_1.mp3', '192.168.86.36')`
+In your `main.py` file import the function like so `from lib.pichromecast import play_url`. Then you can play an audio file like so: `play_url('https://storage.googleapis.com/athans/takbir_1.mp3', '192.168.86.36')`
 
 After you upload and reboot the device it should work. You need to know the IP of your Google device in order for this to work.
 
