@@ -19,6 +19,8 @@ The user must first onboard the ESP32 device to the same local network as their 
 ##### WiFi
 Make the device a WiFi access point so that the user connects to its WiFi. Then they follow prompts on a web page hosted by the device to specify their WiFi credentials which get written to the device. Once done the WiFi access point is shut off and the device always recognizes the home network. The downside here is that the user potentially needs to leave the app on their phone and connect to the access point creating UX friction. However this is quite easy to implement and the device can host the UI for setting up the network credentials.
 
+[Here are some old notes of trying to use WiFi](https://github.com/Project-Bilal/.github/wiki/Lessons-Learned#wifi-onboarding-process)
+
 ##### Bluetooth
 The alternative is to use low-level Bluetooth. The ESP32 device can omit a Bluetooth signal that the device can connect to. This can happen natively in the app and once the Bluetooth relationship is established the app on the phone can pass along WiFI credentials the ESP32 can use there on. The pro here is that the in app experience for the user should be very seamless
 
