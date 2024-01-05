@@ -1,4 +1,4 @@
-## ESP32  >  Pi Pico W
+## ESP32  vs  Pi Pico W
 
 - The Pico W is more expensive than a Chinese ESP32
 - It is the industry standard if we want to scale
@@ -51,7 +51,7 @@ I haven’t touched C since 2013 and working with MicroPython we can get going m
 
 Coming back here to note that we should actually look at using ESP-IDF in VSC and NOT Arduino. It's better for production level IoT device. Don't use Platform IO either
 
-## WiFi onboarding process
+## WiFi for onboarding
 
 We are likely sticking with BLE for device onboarding but we did attempt to use WiFI early on and here are some notes about it.
 
