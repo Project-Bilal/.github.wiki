@@ -1,4 +1,4 @@
-### ESP32  >  Pi Pico W
+## ESP32  >  Pi Pico W
 
 - The Pico W is more expensive than a Chinese ESP32
 - It is the industry standard if we want to scale
@@ -8,7 +8,7 @@
 - It involves more steps to get started
 - Several Wifi Managers we found don’t work out of the box with the Pico
 
-**Some things to note about interfacing with the Pico that are different**
+### Some things to note about interfacing with the Pico that are different
 
 For example interacting with the LED
 
@@ -39,15 +39,15 @@ Also at some point you might have to “nuke” the pico if you want to start fr
 
 If you take the manual approach and want to use VScode then make sure the UF2 file is already on the pi and make a folder your work. In that folder in vsc go to “all commands” and find the “configured project” command under the pico go extension. Run that, then on the bottom there should be a button that shows vsc is connected to the device. You can’t connect both Thonny and vsc at the same time. There is a run button at the bottom that can run the current file on the pico. You can also use the shell at the bottom. There are other commands you can use to upload the full library or certain files to the pico. Thonny has an easier to use file upload system. You can see what files are on the pico by doing `os.listdir()`.
 
-### Go is not as well supported
+## Go is not as well supported
 
 We can revisit this later but Go doesn’t have as much support when troubleshooting including not so great libraries for WiFi and bluetooth. Although it is more efficient than MicroPython we would prioritize C over it most likeley.
 
-### C has a steep learning curve
+## C has a steep learning curve
 
 I haven’t touched C since 2013 and working with MicroPython we can get going much faster for now. We may have to come back to this later on as we scale.
 
-**Use ESP-IDF we switch back to C**
+### Use ESP-IDF we switch back to C
 
 Coming back here to note that we should actually look at using ESP-IDF in VSC and NOT Arduino. It's better for production level IoT device. Don't use Platform IO either
 
