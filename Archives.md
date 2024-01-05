@@ -23,13 +23,13 @@ pip3 install esptool
 pip3 install setuptools
 ```
 
-Then download the latest bin release from [[here](https://micropython.org/download/esp32/)](https://micropython.org/download/esp32/)
+Then download the latest bin release from [here](https://micropython.org/download/esp32/)
 
 Plug in the device to your machine and make sure no other software is using it like another IDE
 
 This is the boot/flash button
 
-![Screenshot 2023-04-10 at 10.33.16.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e05dcf62-da07-4891-a493-39ba621e0537/Screenshot_2023-04-10_at_10.33.16.png)
+![](https://github.com/Project-Bilal/.github/blob/main/ESP32.png)
 
 Run the command below, when you see the loading dots on screen hold the boot/flash button until the script proceeds to the next step then you can let go.
 
@@ -43,7 +43,7 @@ Then install micropython using the bin you downloaded. Same thing with the boot/
 python3 -m esptool --chip esp32 write_flash -z 0x1000 esp32-20220618-v1.19.1.bin
 ```
 
-Make sure [[Node js is installed](https://nodejs.org/en/download/)](https://nodejs.org/en/download/) on your machine
+Make sure [Node js is installed](https://nodejs.org/en/download/) on your machine
 
 Install Pymakr in VSC (the newer version, which at the this time has less downloads)
 
@@ -53,15 +53,9 @@ In the left pane of VSC open up Pymaker, then in the bottom left pane you should
 
 In the explorer tab on the left hand pane you should see a place under PYMAKR to create a new project. Click the plus sign to create a new project and follow the prompts to name accordingly. You can choose a blank template or the LED template.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/b611fee9-c18b-4d4b-ab71-0841834c5f44/Untitled.png)
-
 Alternatively you can create your own directory for a project and open up the workspace. Either way once a project is created make sure to connect the device to that project. Click Add devices
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bb1483a9-4bd7-467c-8846-0f573e0ab468/Untitled.png)
-
-Then select the device from the checklist and click ok. Once connected it should like this.
-
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/08eb734c-8f2a-4063-a931-f123abf55432/Untitled.png)
+Then select the device from the checklist and click ok.
 
 ## Hello World
 
@@ -110,15 +104,9 @@ while True:
 
 Once you updated those files you can push them to the device. In the left pane, next to the device name is a cloud icon to sync the project to the device. 
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c25acb5a-764a-48e1-a40c-2076211ef738/Untitled.png)
-
 Once synced, you can hard reset the device to run the code. Hard reset is also next to the device name, by clicking on the ellipses and choosing hard reset device.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c5b48aa8-9433-41c2-8b7e-1f57339bc6c3/Untitled.png)
-
 When you want it to stop click on Stop Script.
-
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/0b407227-0c03-4bd1-b311-14bf846d69ef/Untitled.png)
 
 You can have the terminal open as well when a program is running to troubleshoot. There is a terminal icon next to the device name.
 
@@ -126,7 +114,7 @@ My recommendation is to always click on stop script before uploading any data to
 
 ## Cast to Google
 
-This is pretty easy. Make a new `lib` folder in your project workspace. Then create a new file in that folder `pichromecast.py`. Then the copy the code [[from here](https://github.com/GitHub30/pichromecast/blob/main/pichromecast.py)](https://github.com/GitHub30/pichromecast/blob/main/pichromecast.py) into the file so that we can use this package.
+This is pretty easy. Make a new `lib` folder in your project workspace. Then create a new file in that folder `pichromecast.py`. Then the copy the code [from here](https://github.com/GitHub30/pichromecast/blob/main/pichromecast.py) into the file so that we can use this package.
 
 In your `[main.py](http://main.py)` file import the function like so `from lib.pichromecast import play_url`. Then you can play an audio file like so: `play_url('https://storage.googleapis.com/athans/takbir_1.mp3', '192.168.86.36')`
 
