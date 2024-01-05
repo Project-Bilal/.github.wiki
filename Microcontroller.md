@@ -1,5 +1,8 @@
-Micro-controller is the device that will grant Project Bilal access to network devices (Google / Sonos), and lives physically at the user's location while registered to the same network as the speakers intended to play the Athan. 
+We'll be using an ESP32 Microcontroller as the device that will grant Project Bilal access to network devices (Google / Sonos), and lives physically at the user's location while registered to the same network as the speakers intended to play the Athan.
 
+**Why use ESP32 as opposed to Pico W (RP2040)?**
+- Hard to find Pico W in bulk. The cheapest is $6 per board at low quantity. 
+- 
 
 ### Responsibilities
 
@@ -9,16 +12,19 @@ Micro-controller is the device that will grant Project Bilal access to network d
 
 ### Onboarding
 
-##### Wi-Fi Onboarding
-Process to get the device onto the users Wi-Fi network using WAP. WAP is a wi-fi feature that allows the device to cast it's own private or public network, and serve a dedicated page to have the user enter the credentials to the device.  The device then stores the credentials, reboots and logs onto the users wifi.  
+The user must first onboard the ESP32 device to the same local network as their smart speakers in order for it to perform the aforementioned responsibilities. We had to decide between WiFi and Bluetooth to perform this process each with its pros and cons.
 
+##### WiFi
+Make the device a WiFi access point so that the user connects to its WiFi. Then they follow prompts on a web page hosted by the device to specify their WiFi credentials which get written to the device. Once done the WiFi access point is shut off and the device always recognizes the home network. The downside here is that the user potentially needs to leave the app on their phone and connect to the access point creating UX friction. However this is quite easy to implement and the device can host the UI for setting up the network credentials.
+
+##### Bluetooth
+The alternative is to use low-level Bluetooth. The ESP32 device can omit a Bluetooth signal that the device can connect to. This can happen natively in the app and once the Bluetooth relationship is established the app on the phone can pass along WiFI credentials the ESP32 can use there on. The pro here is that the in app experience for the user should be very seamless
+
+In both cases once WiFI credentials are passed to the ESP32 device it will not advertise BLE or WiFI unless it can no longer connect.
 
 ##### Device Registration
 
-Each device has a unique id. Using `pico_get_unique_board_id()` we can grab this from the board and propagate it to the phone app.  The app will then call AWS lambda function to create an mqtt broker with the associated user/device, so that the commands can be read and received using this device id. 
-
-
-
+Each ESP32 has a unique id. Using `pico_get_unique_board_id()` we can grab this from the board and propagate it to the phone app.  The app will then call AWS lambda function to create an mqtt broker with the associated user/device, so that the commands can be read and received using this device id. 
 
 ### MQTT Communication
 All communication with the the device is initiated by the cloud.  The device will never initiate a message to the broker, only callback to mqtt messages that are received. The communication with the device is all **time sensitive**.  The mqtt broker should set a ttl (time to live) on messages to auto expire after a certain time if the message is not successfully received.  This is important in case of stale messages that are sent while the device may have been turned off, or lost network connection. (Could cause device to play Athans that have been queued up previously)
