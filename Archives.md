@@ -238,6 +238,8 @@ And then you can check the status of the service
 
 ### Setup Wifi Connect
 
+_Note that I didn't get this section of code to work because I wasn't able to get the WiFi connect to work._
+
 This is so that when the device doesn’t connect to a wifi network we can establish a connection. Use your phone to connect to the wifi the pi broadcasts and setup the wifi connection.
 
 Navigate to the home folder `cd ~`
