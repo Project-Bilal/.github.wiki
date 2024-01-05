@@ -26,7 +26,7 @@ In both cases once WiFI credentials are passed to the ESP32 device it will not a
 
 ##### Device Registration
 
-Each ESP32 has a unique id. Using `pico_get_unique_board_id()` we can grab this from the board and propagate it to the phone app.  The app will then call AWS lambda function to create an mqtt broker with the associated user/device, so that the commands can be read and received using this device id. 
+Each ESP32 has a unique id (MAC). When the phone app connects to the ESP32 via bluetooth it is looking for a particular UUID that includes the MAC and an identifier. This value will then be passed to AWS to register the device under the logged in user. This will also trigger a lambda function to create an mqtt topic with the associated user/device, so that the commands can be read and received using this device id.
 
 ### MQTT Communication
 All communication with the the device is initiated by the cloud.  The device will never initiate a message to the broker, only callback to mqtt messages that are received. The communication with the device is all **time sensitive**.  The mqtt broker should set a ttl (time to live) on messages to auto expire after a certain time if the message is not successfully received.  This is important in case of stale messages that are sent while the device may have been turned off, or lost network connection. (Could cause device to play Athans that have been queued up previously)
@@ -40,4 +40,4 @@ All communication with the the device is initiated by the cloud.  The device wil
 | `reboot`  | Soft reboot of device  |
 | `reset`  | Factory reset device  |
 
-##### OTA Updates
+### OTA Updates
