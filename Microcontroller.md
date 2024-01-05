@@ -1,10 +1,10 @@
 We'll be using an ESP32 Microcontroller as the device that will grant Project Bilal access to network devices (Google / Sonos), and lives physically at the user's location while registered to the same network as the speakers intended to play the Athan.
 
 **Why use ESP32 as opposed to Pico W (RP2040)?**
-- Hard to find Pico W in bulk. The cheapest is $6 per board at low quantity. 
-- Looks like we can get 50 ESP32 devices on AliExpress for $40 total.
-- When we scale production at mass for this we will probably be dealing with a chip much similar to if not the ESP32 itself
-- ESP32 is faster and there are some libraries that give us trouble still with the Pico 
+* Hard to find Pico W in bulk. The cheapest is $6 per board at low quantity. 
+* Looks like we can get 50 ESP32 devices on AliExpress for $40 total.
+* When we scale production at mass for this we will probably be dealing with a chip much similar to if not the ESP32 itself
+* ESP32 is faster and there are some libraries that give us trouble still with the Pico 
 
 ### Responsibilities
 
