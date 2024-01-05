@@ -45,37 +45,9 @@ We can revisit this later but Go doesn’t have as much support when troubleshoo
 
 ### C has a steep learning curve
 
+I haven’t touched C since 2013 and working with MicroPython we can get going much faster for now. We may have to come back to this later on as we scale.
+
 **Use ESP-IDF we switch back to C**
 
 Coming back here to note that we should actually look at using ESP-IDF in VSC and NOT Arduino. It's better for production level IoT device. Don't use Platform IO either
-
-I haven’t touched C since 2013 and working with micropython we can get going much faster for now. We may have to come back to this later on as we scale. Here are some things to look at if we return to C:
-
-- [[Here is a tutorial](https://randomnerdtutorials.com/esp32-ntp-timezones-daylight-saving/)](https://randomnerdtutorials.com/esp32-ntp-timezones-daylight-saving/) to check out on setting system time based on timezone
-- [[Alarm library](https://github.com/PaulStoffregen/TimeAlarms.git)](https://github.com/PaulStoffregen/TimeAlarms.git) for scheduling things that extends the time library. The .git url was added to the .ini file to add this library. Here is the [[wiki page](https://www.pjrc.com/teensy/td_libs_TimeAlarms.html)](https://www.pjrc.com/teensy/td_libs_TimeAlarms.html) for it.
-- Look into using the [[C++ library](http://praytimes.org/code/)](http://praytimes.org/code/) to locally calculate athan
-
-**If you want to use VSC instead of Arduino when programming in C**
-
-Install the extension PlatformIO, after restarting there is a home button in the bottom toolbar. Go there then Create a new project. I chose the board “Espressif ESP32 Dev Module”, but other boards like wroom work as well. Before all this make sure that the Espressif 32 is installed in the Platforms section of the PIO home page. Installing the wifimanager from libraries in PIO Home did not work. Instead include a line in the platform.ini file
-
-`lib_deps = https://github.com/tzapu/WiFiManager.git`
-
-Also add this line for forcing upload to the right port, you can find the right port in the devices section of PIO Home
-
-`upload_port = /dev/cu.usbserial-0001`
-
-Lastly add in the monitor speed config accordingly
-
-`monitor_speed = 115200`
-
-In the main.cpp file in order for wifimanager to work we need to add these at the top
-
-```python
-#include <Update.h>
-#include <WebServer.h>
-#include <DNSServer.h>
-```
-
-I had some trouble when uploading where I needed to plug/unplug the device. When uploading make sure to hit the button on the board when the dots appear just like in Arduino. One time I got an error when uploading that was resolved with closing VSC and reopening. It’s like I had to kill the connection to the port there.
 
