@@ -26,9 +26,17 @@ The alternative is to use low-level Bluetooth. The ESP32 device can omit a Bluet
 
 In both cases once WiFI credentials are passed to the ESP32 device it will not advertise BLE or WiFI unless it can no longer connect.
 
-##### Device Registration
+##### Device Registration flow
 
-Each ESP32 has a unique id (MAC). When the phone app connects to the ESP32 via bluetooth it is looking for a particular UUID that includes the MAC and an identifier. This value will then be passed to AWS to register the device under the logged in user. This will also trigger a lambda function to create an mqtt topic with the associated user/device, so that the commands can be read and received using this device id.
+At a high level this is how the flow works:
+
+1. ESP32 is plugged in to power on and advertises BLE since it is not able to connect to local network.
+2. User opens up Project Bilal app on their mobile device that automatically recognizes the ESP32 based on UUID advertised _(see below)_.
+3. The user in the mobile app specifies the WiFi connection information that is passed back to the ESP32 via BLE
+4. The ESP32 stores this information and connects, going forward it will not advertise BLE unless it cannot connect.
+5. The mobile app passes along the UUID information to AWS under the user's account to register the device and establish an MQTT topic for that device where future communication and commands will take place.
+
+_Each ESP32 has a unique id (MAC). When the phone app connects to the ESP32 via bluetooth it is looking for a particular UUID that includes the MAC and an identifier._
 
 ### MQTT Communication
 All communication with the the device is initiated by the cloud.  The device will never initiate a message to the broker, only callback to mqtt messages that are received. The communication with the device is all **time sensitive**.  The mqtt broker should set a ttl (time to live) on messages to auto expire after a certain time if the message is not successfully received.  This is important in case of stale messages that are sent while the device may have been turned off, or lost network connection. (Could cause device to play Athans that have been queued up previously)
