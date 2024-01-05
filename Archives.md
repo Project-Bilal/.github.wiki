@@ -112,7 +112,7 @@ You can have the terminal open as well when a program is running to troubleshoot
 
 My recommendation is to always click on stop script before uploading any data to be safe. Sometimes you’ll have to restart VSC.
 
-## Cast to Google
+### Cast to Google
 
 This is pretty easy. Make a new `lib` folder in your project workspace. Then create a new file in that folder `pichromecast.py`. Then the copy the code [from here](https://github.com/GitHub30/pichromecast/blob/main/pichromecast.py) into the file so that we can use this package.
 
@@ -120,7 +120,7 @@ In your `main.py` file import the function like so `from lib.pichromecast import
 
 After you upload and reboot the device it should work. You need to know the IP of your Google device in order for this to work.
 
-## Troubleshooting
+### Troubleshooting
 
 - **Not able to see the device on the computer**. I wasn’t able to to connect it at all using my work computer obviously because it doesn’t allow external devices to connect to it. However I also had trouble with my personal computer, it was a bit finicky. The solution actually turned out to use a different perhaps shorter USB cable. I don’t know if certain cables might not work with it.
 - **PYMAKR is spinning out trying to connect to the device.** Make sure there are no other VSC windows connected to the device. Sometimes disconnecting and reconnecting the device (clicking the button in PYMAKR) resolved the issue.
