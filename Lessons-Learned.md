@@ -45,6 +45,10 @@ We can revisit this later but Go doesn’t have as much support when troubleshoo
 
 ### C has a steep learning curve
 
+**Use ESP-IDF we switch back to C**
+
+Coming back here to note that we should actually look at using ESP-IDF in VSC and NOT Arduino. It's better for production level IoT device. Don't use Platform IO either
+
 I haven’t touched C since 2013 and working with micropython we can get going much faster for now. We may have to come back to this later on as we scale. Here are some things to look at if we return to C:
 
 - [[Here is a tutorial](https://randomnerdtutorials.com/esp32-ntp-timezones-daylight-saving/)](https://randomnerdtutorials.com/esp32-ntp-timezones-daylight-saving/) to check out on setting system time based on timezone
@@ -75,22 +79,3 @@ In the main.cpp file in order for wifimanager to work we need to add these at th
 
 I had some trouble when uploading where I needed to plug/unplug the device. When uploading make sure to hit the button on the board when the dots appear just like in Arduino. One time I got an error when uploading that was resolved with closing VSC and reopening. It’s like I had to kill the connection to the port there.
 
-### Revisit Arduino IDE if we switch back to C
-
-I followed [[this tutorial](https://www.youtube.com/watch?v=b01l9O43t5Y)](https://www.youtube.com/watch?v=b01l9O43t5Y) and pieces of [[this one](https://www.youtube.com/watch?v=CD8VJl27n94&t=105s)](https://www.youtube.com/watch?v=CD8VJl27n94&t=105s), using this [[ESP32 board](https://www.amazon.com/gp/product/B0718T232Z/ref=ppx_yo_dt_b_asin_image_o01_s00?ie=UTF8&psc=1)](https://www.amazon.com/gp/product/B0718T232Z/ref=ppx_yo_dt_b_asin_image_o01_s00?ie=UTF8&psc=1).
-
-Download the Arduino IDE, and then go to preferences and add this URL
-
-[`https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`](https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json)
-
-You can find the updated URL by searching for the official documentation. But it shouldn’t change
-
-Then go to Tools -> Board -> Board Manager and install ESP32.
-
-Once installed go back to Tools -> Board -> ESP32 Arduino -> and select the ESP32 Dev Module board
-
-Make sure the right port is selected, but plugging the arduino in and out it should be obvious which one
-
-Select the board from the screen where you write code. Then run some basic code. A good one to run is under Files-> Examples -> ESP32 -> ChipId
-
-Copy paste the code into your other screen and run push it to the board. I had an error unless I held down the right button while the three dots were showing up in the console that was showing the upload. In order to see the output, in the top right click on Serial Monitor. Watch the output, if gibberish then change the baud number to match the code.
