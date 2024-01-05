@@ -51,3 +51,24 @@ I haven’t touched C since 2013 and working with MicroPython we can get going m
 
 Coming back here to note that we should actually look at using ESP-IDF in VSC and NOT Arduino. It's better for production level IoT device. Don't use Platform IO either
 
+### WiFi onboarding process
+
+We are likely sticking with BLE for device onboarding but we did attempt to use WiFI early on and here are some notes about it.
+
+- [[This is a WiFi manager in C](https://dronebotworkshop.com/wifimanager/)](https://dronebotworkshop.com/wifimanager/)
+    - This seems ideal if we are using C
+    - resetsettings() method is good for testing to clear our username/pass
+    - I have to figure out if I should use it or modify it. Do I need to download the full source code and have it live in the project? Otherwise I should just come up with my own version that is a lot simpler.
+    - Write requirements for a simplified more user friendly version of this.
+- [[A more complex WiFi manager](https://github.com/khoih-prog/WiFiManager_Generic_Lite)](https://github.com/khoih-prog/WiFiManager_Generic_Lite) in C that I didn’t try
+- [[Here is one](https://randomnerdtutorials.com/micropython-wi-fi-manager-esp32-esp8266/)](https://randomnerdtutorials.com/micropython-wi-fi-manager-esp32-esp8266/) that I had trouble with for the pico but I think it worked for the ESP32 (micropython). I made some mods so it could work on the pico.
+    - Any references to LED in main were updated to work with Pico.
+    - Create a blank “wifi.dat” file in the pico so the code can read/write from it.
+    - Remove the “else: open” logic that automatically connects to an open wifi network if there is one. That would suck if it connects to some random network and just sticks to it.
+    - Look into breaking the loop when it connects to a wifi from the “wifi.dat” file instead of looping through each one
+    - Remove the authmode “parameter” references as that doesn’t work with the pico. Just delete the parameter altogether. I also deleted the “channel” references
+    - I think the issue with this is that in the “start” function the “.active” step should come after the “config” step. Also there should be a while function until it’s truly active.
+- [[A much simple WiFi manager](https://github.com/ferreira-igor/micropython-wifi_manager)](https://github.com/ferreira-igor/micropython-wifi_manager) using micropython that has a not so great UI but I think I got it to work. Take a look at what mods I did for the other WiFi manager and additionally consider these:
+    - When I chose my wifi network “Franklin Street” it was replacing the space with a “+”, probably due to the regex. So I added this line of code ssid = ssid.replace('+',' ') in the “__HandleConfigure” function right after the first “ssid” reference.
+    - Make sure to plug and replug the pico for the access point changes to take effect
+    - The UI on this is pretty crappy. I would prefer to use the one above if I can get it to work
