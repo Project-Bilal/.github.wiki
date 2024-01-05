@@ -25,15 +25,15 @@ To get started with the pico, hold down the button and plug into the computer. I
 
 `cp -X somefile.uf2 /Volumes/RPI-RP2/`
 
-Alternatively you can use [[Thonny](https://thonny.org/)](https://thonny.org/) to do all this stuff. You still need to attach the pico as a drive, but then in Thonny in the bottom right you can click on the menu to write the latest micropython UF2 from the web directly onto the pico. If you already have the firmware on the pico and want to use Thonny just toggle to it in the bottom right.
+Alternatively you can use [Thonny](https://thonny.org/) to do all this stuff. You still need to attach the pico as a drive, but then in Thonny in the bottom right you can click on the menu to write the latest micropython UF2 from the web directly onto the pico. If you already have the firmware on the pico and want to use Thonny just toggle to it in the bottom right.
 
 In Thonny you can also manage packages by going to tools. Good packages to install are “picozero” and “pichromecast” and “micropython-phew”
 
 Thonny also lets you open up files directly from the pico and edit them using the standard open files button. When you save or open a file you can always choose to do it from PC or Pico. Note that when you make edits to a file on pico and save it will likely restart the pico.
 
-To install packages manually see [[this pdf](https://datasheets.raspberrypi.com/picow/connecting-to-the-internet-with-pico-w.pdf)](https://datasheets.raspberrypi.com/picow/connecting-to-the-internet-with-pico-w.pdf)
+To install packages manually see [this pdf](https://datasheets.raspberrypi.com/picow/connecting-to-the-internet-with-pico-w.pdf)
 
-Also at some point you might have to “nuke” the pico if you want to start from scratch. [[Download the nuke file here](https://drive.google.com/file/d/1wxy1eJGu5cVpCtDQGvWF3QrOBhoOmvvr/view?usp=share_link)](https://drive.google.com/file/d/1wxy1eJGu5cVpCtDQGvWF3QrOBhoOmvvr/view?usp=share_link).
+Also at some point you might have to “nuke” the pico if you want to start from scratch. [Download the nuke file here](https://drive.google.com/file/d/1wxy1eJGu5cVpCtDQGvWF3QrOBhoOmvvr/view?usp=share_link)
 
 `cp -X somefile.uf2 /Volumes/RPI-RP2/`
 
@@ -41,7 +41,7 @@ If you take the manual approach and want to use VScode then make sure the UF2 fi
 
 ### Go is not as well supported
 
-We can revisit this later but Go doesn’t have as much support when troubleshooting including not so great libraries for WiFi and bluetooth. Although it is more efficient than MicroPython we would prioritize C over it most likley.
+We can revisit this later but Go doesn’t have as much support when troubleshooting including not so great libraries for WiFi and bluetooth. Although it is more efficient than MicroPython we would prioritize C over it most likeley.
 
 ### C has a steep learning curve
 
