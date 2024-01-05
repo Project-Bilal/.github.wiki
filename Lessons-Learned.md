@@ -51,7 +51,7 @@ I haven’t touched C since 2013 and working with MicroPython we can get going m
 
 Coming back here to note that we should actually look at using ESP-IDF in VSC and NOT Arduino. It's better for production level IoT device. Don't use Platform IO either
 
-### WiFi onboarding process
+## WiFi onboarding process
 
 We are likely sticking with BLE for device onboarding but we did attempt to use WiFI early on and here are some notes about it.
 
