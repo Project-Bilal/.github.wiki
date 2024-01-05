@@ -55,7 +55,7 @@ Coming back here to note that we should actually look at using ESP-IDF in VSC an
 
 We are likely sticking with BLE for device onboarding but we did attempt to use WiFI early on and here are some notes about it.
 
-- [This is a WiFi manager in C]
+- [This is a WiFi manager in C](https://dronebotworkshop.com/wifimanager/)
     - This seems ideal if we are using C
     - resetsettings() method is good for testing to clear our username/pass
     - I have to figure out if I should use it or modify it. Do I need to download the full source code and have it live in the project? Otherwise I should just come up with my own version that is a lot simpler.
