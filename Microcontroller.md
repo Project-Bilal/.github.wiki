@@ -1,5 +1,7 @@
 We'll be using an ESP32 Microcontroller as the device that will grant Project Bilal access to network devices (Google / Sonos), and lives physically at the user's location while registered to the same network as the speakers intended to play the Athan.
 
+[ESP32 vs Pico](https://github.com/Project-Bilal/.github/wiki/Lessons-Learned#why-is-the-esp32-a-better-choice)
+
 ### Responsibilities
 
 * Reporting Status of Device / Network
