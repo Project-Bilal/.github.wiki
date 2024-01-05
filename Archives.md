@@ -127,6 +127,154 @@ After you upload and reboot the device it should work. You need to know the IP o
 - Make for sure you don’t have another IDE connected to the device I keep making that mistake
 - **Memory issue.** You can run out of memory quickly, you’ll see the error `OSError: [Errno 12] ENOMEM`. In that case you can just restart the machine. `machine.reset()`
 
+## Orange Pi Zero 2W
+
+Follow this guide to set up an [Orange Pi Zero 2W](http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-2W.html) with the Project Bilal backend. We are currently piloting this process as prototype to get some alpha users. It’s an alternative to using the microcontroller in the short term which requires more complex architecture.
+
+### Flash microSD card
+
+First we’ll have to flash an OS onto a microSD card. A common issue is using an SD card that is not up to par. When in doubt get a high quality an A1 SanDisk. Armbian recommends only using an A1 card. My cheap 8GB actually failed.
+
+The Orange Pi supports a variety of operating systems. I’m going to be using a CLI flavor of Armbian. The only image that worked for me was downloading it off of the OrangePi website. Find the device and go to the [downloads page](http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/service-and-support/Orange-Pi-Zero-2W.html). 
+
+Scroll down and click on the Debian downloads. I went into the Linux 6.1 Kernel folder and then into the 1GB_2GB memory version. Looking at my Ali Express order my board is 1GB.
+
+I specifically downloaded the Bookworm Server version. Since it’s a 7z file I extracted it to get the actual image file.
+
+Then we’ll use [balenaEtcher](https://etcher.balena.io/) to write the OS to the card. (Optional) format the card before the flash process using [this tool](https://www.sdcard.org/downloads/formatter/) .
+
+### Booting up
+
+Power up the board, make sure you have the following plugged in:
+
+- Keyboard via USB-C
+- miniHDMI connected to monitor
+- power via USB-C
+- Flashed microSD card
+
+I had some trouble with the keyboard initially. What ended up working for me is to swap the power and keyboard usb-c ports on the board. Also make sure you have everything plugged in before connecting the power.
+
+### Setting up Headless
+
+First thing connect to WiFi. use this command `nmtui-connect` and follow the steps on screen.
+
+**Then we’ll update the system:**
+
+`sudo apt update`
+
+`sudo apt upgrade`
+
+**Then we’ll update the hostname:**
+
+`hostnamectl set-hostname project-bilal-orange`
+
+I’m going to use that hostname for consistency, we can figure this out later
+
+After setting the hostname you’ll need to reboot
+
+`sudo reboot`
+
+After the reboot we have to restart the ssh service
+
+`sudo service ssh restart`
+
+Now we’ll be able to ssh from our computer in the terminal
+
+`ssh orangepi@project-bilal-orange`
+
+the password is `orangepi`
+
+### Install dependencies
+
+First we need to install pipenv `sudo apt install pipenv`
+
+Then make sure you’re in the home folder and download the code
+
+`git clone https://github.com/Project-Bilal/bilal-backend.git`
+
+Go into the folder and install the dependencies `pipenv install --ignore-pipfile`
+
+To test it out `pipenv run python app.py`
+
+You can also activate the shell for the environment and run it
+
+`pipenv shell` then `python app.py` when done to exit the shell `exit`
+
+### Setup the service
+
+We need to setup the service that runs on startup on the pi and keeps running in the backgrond
+
+Create the file: `sudo vi /etc/systemd/system/bilal.service`
+
+**The contents of the file**
+
+```bash
+[Unit]
+Description=Bilal Service
+After=multi-user.target
+
+[Service]
+Type=idle
+User=orangepi
+Restart=always
+WorkingDirectory=/home/orangepi/bilal-backend
+ExecStart=/usr/bin/pipenv run python app.py
+
+[Install]
+WantedBy=multi-user.target
+```
+
+**Run these commands to set it up and start it**
+
+`sudo systemctl daemon-reload`
+
+`sudo systemctl enable bilal.service`
+
+`sudo systemctl start bilal.service`
+
+And then you can check the status of the service
+
+`sudo systemctl status bilal.service`
+
+### Setup Wifi Connect
+
+This is so that when the device doesn’t connect to a wifi network we can establish a connection. Use your phone to connect to the wifi the pi broadcasts and setup the wifi connection.
+
+Navigate to the home folder `cd ~`
+
+Run the install script `bash <(curl -L https://github.com/balena-io/wifi-connect/raw/master/scripts/raspbian-install.sh)`
+
+I got an error running this but didn’t impact the service at the end
+
+Copy the startup script `curl https://raw.githubusercontent.com/Project-Bilal/bilal-backend/80dea6ce33ef122e88859c7b955a2da9cb5ef5b4/bilal_backend/scripts/start-wifi-connect.sh > start-wifi-connect.sh`
+
+Make the file executable `chmod +x start-wifi-connect.sh`
+
+Create a startup service `sudo vi /lib/systemd/system/wifi-connect-start.service`. Update paths as needed.
+
+```
+[Unit]
+Description=Balena wifi connect service
+After=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/home/orangepi/start-wifi-connect.sh
+Restart=on-failure
+StandardOutput=syslog
+SyslogIdentifier=wifi-connect
+Type=idle
+User=root
+
+[Install]
+WantedBy=multi-user.target
+
+```
+
+Enable the service `sudo systemctl enable wifi-connect-start.service`
+
+Reboot `sudo reboot`
+
 ## data.json
 
 Here is an example `data.json` file that is used to store the configs on the pi in the old architecture. This is no longer relevant
