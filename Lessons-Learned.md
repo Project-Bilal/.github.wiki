@@ -6,7 +6,7 @@
 * When we scale production at mass for this we will probably be dealing with a chip much similar to if not the ESP32 itself
 * ESP32 is faster and there are some libraries that give us trouble still with the Pico 
 
-### Some things to note about interfacing with the Pico that are different
+### Minor code differences
 
 For example interacting with the LED
 
@@ -17,7 +17,7 @@ led.toggle()
 ```
 Additionally getting the UUID is different. If we were to accomodate for both we need to keep the code in mind.
 
-### Here are some tips on getting started with the Pico if we came back to it
+### Some tips for working with Pico
 
 To get started with the pico, hold down the button and plug into the computer. It will show up as a drive. On the latest MacOS there is an error with dealing with it in finder so instead use the terminal. First make sure you download the latest [UF2 file](https://rpf.io/pico-w-firmware). Then copy it to the pico.
 
@@ -45,7 +45,7 @@ We can revisit this later but Go doesn’t have as much support when troubleshoo
 
 I haven’t touched C since 2013 and working with MicroPython we can get going much faster for now. We may have to come back to this later on as we scale.
 
-### Use ESP-IDF we switch back to C
+### Use ESP-IDF if we switch to C
 
 Coming back here to note that we should actually look at using ESP-IDF in VSC and NOT Arduino. It's better for production level IoT device. Don't use Platform IO either
 
