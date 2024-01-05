@@ -1,4 +1,4 @@
-### Tips: Expo/EAS Build
+## Tips: Expo/EAS Build
 
 ************************************************Expo/EAS Development Console************************************************
 
